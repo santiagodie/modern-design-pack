@@ -51,7 +51,7 @@ source_count: 18
 
 - **Rule:** When the plugin builds several projects in the same category, assume that independent sessions will produce similar identities. Compare each new identity against the plugin's earlier outputs for that category, or against a description of the category default, before presenting it.
 - **Why:**
-  - In a 2026 preprint on product ideas, GPT-4o run in independent sessions had the lowest diversity of all conditions tested, clearly below the same model generating many ideas within one session (S-11).
+  - In a 2026 peer-reviewed study on product ideas, GPT-4o run in independent sessions had the lowest diversity of all conditions tested, clearly below the same model generating many ideas within one session (S-11).
   - Each new bakery project is effectively an independent session `[inference]`.
 - **When it flips:** When the inputs differ substantially between projects (different owner photos, signage, voice). Diversity then comes from the inputs, not from sampling `[inference]`.
 - **Values:** Diversity measured as 1 minus mean pairwise cosine similarity (S-11):
@@ -59,8 +59,9 @@ source_count: 18
   - GPT-4o, zero-shot within one session: 0.679.
   - GPT-4o with chain-of-thought prompting: 0.698.
 - **Support/status:** n/a
-- **Evidence:** S-11 (T2 preprint, not peer-reviewed). `single-source`
-- **Confidence:** Medium-low. One preprint with a text task, but the mechanism agrees with BRD-001.
+- **Evidence:** S-11 (T2, peer-reviewed). `single-source`
+  - Diversity = 1 − mean pairwise cosine similarity of text product ideas (GPT-4o). Independent sessions 0.452 (lowest); humans 0.773. Study 3b: random personas 0.757, random functional constraints 0.735, random Shakespeare sonnets 0.686 (small effect: the heterogeneity has to relate to the task); iterative "make it bolder" refinement 0.575 (reduced diversity). Text ideas, not visual design: applying it to design output is an analogy.
+- **Confidence:** High. One peer-reviewed study with a text task, and the mechanism agrees with BRD-001.
 - **Reuse:** summarise-only (licence not stated).
 
 ### BRD-003 The first association is the mode, not the identity
@@ -175,7 +176,7 @@ source_count: 18
 - **When it flips:** n/a
 - **Values:** Diversity of 0.575 for an agent that refined ideas twice, against 0.679 for zero-shot GPT-4o (S-11).
 - **Support/status:** n/a
-- **Evidence:** S-10 (T2 preprint), S-11 (T2 preprint). `single-source` each, but consistent with each other.
+- **Evidence:** S-10 (T2 preprint), S-11 (T2, peer-reviewed). `single-source` each, but consistent with each other.
 - **Confidence:** Medium-low.
 - **Reuse:** summarise-only.
 
@@ -258,7 +259,7 @@ source_count: 18
 
 - **No peer-reviewed study measures homogenization in generated web identities.** That means palettes, typefaces and layouts generated for many businesses in the same category. Search to run: ACM Digital Library and arXiv, 2024 to 2026, for "LLM website generation diversity", "design token diversity", "generative UI homogenization", and the CHI 2025 and 2026 and UIST 2025 proceedings.
 - **Verbalized sampling (S-05) is untested on structured design decisions.** These include colour roles and type pairs. A small replication on the plugin's own outputs would settle this.
-- **The independent-sessions result (S-11) is a single preprint.** Look for replications, or run three to five same-category projects and measure pairwise similarity of the resulting design tokens.
+- **The independent-sessions result (S-11) is a single study.** Look for replications, or run three to five same-category projects and measure pairwise similarity of the resulting design tokens.
 - **Distinctive-asset research is mostly about large consumer brands.** Evidence on small local businesses with low media weight was not found. Search Ehrenberg-Bass publications, the Journal of Advertising Research and the European Journal of Marketing for "small business distinctive assets".
 - **The Nature Human Behaviour paper behind S-08 and S-09 was not opened directly.** Its figures here come from its authors' institutional summaries. Open DOI 10.1038/s41562-025-02173-x to confirm.
 - **The study behind S-16 was not opened.** Find the original paper by Brus, Hartnett, Faulkner and Driesener.
@@ -277,7 +278,7 @@ source_count: 18
 | S-08 | New in Nature: ChatGPT Decreases Idea Diversity in Brainstorming | Mack Institute, Wharton (summary of Meincke, Nave, Terwiesch, Nature Human Behaviour 2025) | 2025 | not shown | 2026-12-01 | T2 | not stated | https://mackinstitute.wharton.upenn.edu/2025/new-in-nature-chatgpt-decreases-idea-diversity-in-brainstorming/ |
 | S-09 | Knowledge at Wharton article on the same study | Knowledge at Wharton | not shown | not shown | 2026-12-01 | T2 | not stated | https://knowledge.wharton.upenn.edu/?p=37034 |
 | S-10 | Preprint on mechanisms of LLM idea homogeneity and prompting interventions | arXiv 2602.20408 (authors not captured) | 2026-02 | not shown | 2026-12-01 | T2 (preprint) | not stated | https://arxiv.org/pdf/2602.20408 |
-| S-11 | AI and Its Impact on Creativity and Diversity: An Empirical Study of LLM-Generated Product Ideas | arXiv 2607.27553 (authors not captured) | 2026-07 | not shown | 2026-12-01 | T2 (preprint) | not stated | https://arxiv.org/pdf/2607.27553 |
+| S-11 | AI and Its Impact on Creativity and Diversity: An Empirical Study of LLM-Generated Product Ideas | Production and Operations Management; Terwiesch, Meincke, Girotra, Mollick, Nave, Ulrich; arXiv 2607.27553 | 2026 (accepted 2026-07, peer-reviewed) | not shown | 2026-12-01 | T2 | not stated | https://arxiv.org/pdf/2607.27553 |
 | S-12 | Inkspire: Supporting Design Exploration with Generative AI through Analogical Sketching | arXiv 2501.18588 | 2025-01 | not shown | 2026-12-01 | T2 (preprint) | not stated | https://arxiv.org/pdf/2501.18588 |
 | S-13 | Improving frontend design through Skills | Anthropic (Claude blog); Rajasekaran, Wei, Bricken | 2025-11-12 | not shown | 2026-12-01 | T1 (vendor, own product) | not stated | https://claude.com/blog/improving-frontend-design-through-skills |
 | S-14 | Leaning on meaning could undermine your distinctive assets | Marketing Week; Jenni Romaniuk | 2025-09 (inferred from asset paths) | not shown | 2026-12-01 | T3 | all rights reserved | https://www.marketingweek.com/jenni-romaniuk-meaning-distinctive-assets/ |

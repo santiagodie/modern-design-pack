@@ -18,7 +18,7 @@ source_count: 13
 - Allowlist CSPs (lists of hosts) are bypassable in most configurations and do not count as protection (PLT-050).
 - Trusted Types became Baseline newly available on 2026-02-24; enforce it where the app writes to the DOM from strings, after a report-only phase (PLT-054).
 - SameSite cookies are defence in depth, not a complete CSRF defence, except in narrow conditions OWASP lists (PLT-056).
-- TanStack Start versions from 1.143.12 up to, but excluding, 1.168.60 have a critical reflected XSS (CVE-2026-102989, disclosed 2026-09-30); never generate on an affected version (PLT-062).
+- TanStack Start versions from 1.143.12 up to, but excluding, 1.168.60 have a critical reflected XSS (CVE-2026-102989; patch @tanstack/react-start 1.168.60 released 2026-09-30, CVE record published 2026-10-13); never generate on an affected version (PLT-062).
 - Framework versions in PLT-060 come from the npm registry's publish timestamps (T1 for the package itself) and, for TanStack Start, from the project's own announcement. Re-check before each generation; these move monthly.
 
 ## Findings
@@ -136,9 +136,9 @@ source_count: 13
 
 ### PLT-062 Check framework security advisories before choosing a version, and redeploy after patching
 - **Rule:** Before generating or upgrading, read the framework's security advisories and pick a patched version inside the target major; after patching, rebuild and redeploy.
-- **Why:** TanStack disclosed CVE-2026-102989 on 2026-09-30: a critical, unauthenticated reflected XSS in Start's server-function response handling, where a crafted link could make an app return attacker-controlled HTML from its own origin (S-24). TanStack states that updating a local install does not patch a deployed app; the lockfile must resolve the fixed server-core version and the app must be rebuilt and redeployed (S-24). Next.js moved to a formal, scheduled security release process on 2026-07-13 and published security releases in July, August, September, October and November 2026 (S-25); its index also lists a critical React Server Components advisory, CVE-2025-66478, on 2025-12-03 (S-25, title-level only).
+- **Why:** TanStack released the patch for CVE-2026-102989 (@tanstack/react-start 1.168.60) on 2026-09-30, and the CVE record was published on 2026-10-13: a critical, unauthenticated reflected XSS in Start's server-function response handling, where a crafted link could make an app return attacker-controlled HTML from its own origin (S-24). TanStack states that updating a local install does not patch a deployed app; the lockfile must resolve the fixed server-core version and the app must be rebuilt and redeployed (S-24). Next.js moved to a formal, scheduled security release process on 2026-07-13 and published security releases in July, August, September, October and November 2026 (S-25); its index also lists a critical React Server Components advisory, CVE-2025-66478, on 2025-12-03 (S-25, title-level only).
 - **When it flips:** Never.
-- **Values:** CVE-2026-102989 affects versions from 1.143.12 up to, but excluding, @tanstack/react-start 1.168.60, solid-start 1.168.57, vue-start 1.168.56 and start-server-core 1.169.39 (S-24). Latest @tanstack/react-start on 2026-12-01 is 1.170.0, which is above the fix (S-16). Next.js November 2026 security release: 2026-11-03; latest next 16.4.6 was published 2026-11-09 (S-25, S-16).
+- **Values:** CVE-2026-102989 affects versions from 1.143.12 up to, but excluding, @tanstack/react-start 1.168.60, solid-start 1.168.57, vue-start 1.168.56 and start-server-core 1.169.39 (S-24). Patch released 2026-09-30; CVE record published 2026-10-13. Latest @tanstack/react-start on 2026-12-01 is 1.170.0, which is above the fix (S-16). Next.js November 2026 security release: 2026-11-03; latest next 16.4.6 was published 2026-11-09 (S-25, S-16).
 - **Support/status:** security requirement class: MUST.
 - **Evidence:** S-24 (T1, vendor advisory for its own product), S-25 (T1), S-16 (T1); verified. CVE-2025-66478 details not opened.
 - **Confidence:** high for the TanStack advisory; medium for the Next.js advisory, seen only as an index entry.

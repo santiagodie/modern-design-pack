@@ -135,7 +135,7 @@ source_count: 11
 
 ### CMP-010 Validate on submit by default
 
-- **Rule:** Validate when the user tries to move on (submit or continue); do not validate on blur or while the user is still typing.
+- **Rule:** Validate on submit by default. For fields whose format isn't obvious, also validate when the field loses focus. Once a field has shown an error, re-check it as the user types and remove the error as soon as the value is valid.
 - **Why:** Early validation interrupts people who fill in what they know first and harms slower typists.
 - **When it flips:** When research shows a real benefit, for example a character limit that users would otherwise exceed after long effort (GOV.UK character count). web.dev recommends validating during entry (see Conflicts).
 - **Values:** none
@@ -206,13 +206,13 @@ source_count: 11
 - **When it flips:** Outside forms, disabling can be the least-bad way to show a feature is temporarily unavailable, provided the reason is made clear (S-09). If something must look unavailable but stay discoverable, `aria-disabled="true"` keeps it focusable; you must then block activation in script (S-09).
 - **Values:** none
 - **Support/status:** n/a
-- **Evidence:** S-06 (T1), S-09 (T3); verified
-- **Confidence:** high; both sources agree on this point.
-- **Reuse:** S-06 adopt; S-09 summarise-only
+- **Evidence:** S-06 (T1), S-09 (T3), S-13 Uber Base (T3), S-14 Primer (T3), S-15 USWDS (T2), S-16 Atlassian (T3), S-17 UK Parliament (T2); verified. Dissenting: S-18 Fluent 2 (T3) allows disabling submit until fields are complete.
+- **Confidence:** high; the sources agree on this point, with Fluent 2 (S-18) as the only dissent.
+- **Reuse:** S-06 adopt; S-09 and S-13 to S-18 summarise-only
 
 ### CMP-017 Prevent duplicate processing on the server; choose the client tactic deliberately
 
-- **Rule:** Make submission idempotent on the server (deduplicate repeated requests) and, on the client, either disable submit after the first activation and relabel it (for example "Sending…"), or keep it enabled and ignore repeat activations while a request is pending.
+- **Rule:** Make submission idempotent on the server (deduplicate repeated requests) and, on the client, ignore repeated clicks while a submission is in progress instead of using `disabled`.
 - **Why:** Many users click repeatedly; duplicate orders or messages are costly. Scripts can fail, so the client alone cannot guarantee it.
 - **When it flips:** The two sources disagree on the client tactic (see Conflicts).
 - **Values:** none
@@ -303,3 +303,9 @@ source_count: 11
 | S-09 | Don't Disable Form Controls | Adrian Roselli | 2024-02-10 | 2026-07-22 | 2026-12-01 | T3 | all rights reserved | https://adrianroselli.com/2024/02/dont-disable-form-controls.html |
 | S-11 | Understanding SC 4.1.3 Status Messages | W3C WAI, Accessibility Guidelines Working Group | not shown | 2026-10-04 | 2026-12-01 | T1 | W3C licence terms (page footer) | https://www.w3.org/WAI/WCAG21/Understanding/status-messages |
 | S-12 | Notifications (pattern) | Carbon Design System, IBM | not shown | 2026-08-12 | 2026-12-01 | T3 | not stated (copyright IBM) | https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications |
+| S-13 | Button | Uber Base design system | pending | pending | 2026-12-01 | T3 | pending | https://base.uber.com/6d2425e9f/p/756216-button/b/336373 |
+| S-14 | Forms overview | GitHub Primer | pending | pending | 2026-12-01 | T3 | pending | https://www.primer.style/ui-patterns/forms/overview |
+| S-15 | Form | U.S. Web Design System | pending | pending | 2026-12-01 | T2 | pending | https://designsystem.digital.gov/components/form/ |
+| S-16 | Forms | Atlassian Design System | pending | pending | 2026-12-01 | T3 | pending | https://atlassian.design/patterns/forms |
+| S-17 | Designing forms | UK Parliament Design System | pending | pending | 2026-12-01 | T2 | pending | https://designsystem.parliament.uk/how-tos/designing-forms/ |
+| S-18 | Field usage | Microsoft Fluent 2 (dissenting view on disabled submit) | pending | pending | 2026-12-01 | T3 | pending | https://fluent2.microsoft.design/components/web/react/core/field/usage |
