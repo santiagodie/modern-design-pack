@@ -156,6 +156,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
   - screenshot widths 375, 768, 1024 and 1440 (1920 when needed);
   - the current folder tree and updated limitations.
 
+### Fixed (no-invention 3)
+
+- Fixed: issues found in no-invention 3 (receipt check, hero screenshots, documentation request, first-association record, assumptions vs facts, reviewer numbers, writer output scope, partial reads, country placeholders).
+
 ### Changed (phase 3b)
 
 - Skills may read each other's files inside the plugin; the rule is now "nothing outside the plugin".

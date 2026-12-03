@@ -39,7 +39,7 @@ ethics (`references/ethics.md` and `references/content-truth.md`, hard limits) >
 
 ## Agent and context routing
 
-This skill runs as an orchestrator. Rule files are read whole, from disk, by whoever applies them. Nobody passes on a summary of a rule file.
+This skill runs as an orchestrator. Rule files are read whole, from disk, by whoever applies them; `head`, `tail`, `offset` and `limit` are partial reads. Nobody passes on a summary of a rule file.
 
 | Tier | Files | Read by | When |
 |---|---|---|---|
@@ -53,14 +53,14 @@ The paths in this table are fixed: open them directly, do not search for them.
 
 ### Order of work
 
-- **Hero first.** On a new site or a new page, the first build delegation covers only the hero of the main page. Then run design-review with SCOPE hero and, as REPORT PATH, the review-notes-hero file in the project's audits folder (the rule is design-review's), fix its Floor items, show the user the screenshots and the remaining findings, and build the rest once the user agrees with the direction.
+- **Hero first.** On a new site or a new page, the first build delegation covers only the hero of the main page. Then run design-review with SCOPE hero and, as REPORT PATH, the review-notes-hero file in the project's audits folder (the rule is design-review's), fix its Floor items, show the user the screenshots and the remaining findings, and build the rest once the user agrees with the direction. In own-project mode with SCOPE hero, save the screenshots to the project's `audits/hero/` and show the user the images or their paths before asking for approval. If you ask with a selector, put the paths in the question itself.
 - **Existing pages.** Before the first change to a page that already exists, take the "before" inventory as regression-check.md describes, and pass it as BASELINE in the review step.
 
 ### Delegating
 
 - Resolve the skill folder once with `echo "${CLAUDE_SKILL_DIR}"` and build absolute paths from it.
-- Each step that writes project code (steps 2, 3 and 4: the token file, the sections and components, the motion) goes to the design-writer agent. The delegation message has exactly these headings: TASK, PLAN, READ-LIST (absolute paths), PROJECT FILES (absolute paths), OUTPUT SCOPE. Pass paths, not file contents. Say in TASK when the page already exists.
-- When it returns, compare its READ RECEIPT with the READ-LIST. For each file, check the last heading against the real one with a Grep for lines starting with `#`. If a file is missing or a heading does not match, send the writer back to read that file and re-check its work before accepting the result.
+- Each step that writes project code (steps 2, 3 and 4: the token file, the sections and components, the motion) goes to the design-writer agent. The delegation message has exactly these headings: TASK, PLAN, READ-LIST (absolute paths), PROJECT FILES (absolute paths), OUTPUT SCOPE. Pass paths, not file contents. Say in TASK when the page already exists. OUTPUT SCOPE never includes the design brief or site decisions. The writer proposes changes under DEVIATIONS and this session applies them.
+- When it returns, compare its READ RECEIPT with the READ-LIST. For each file, check the last heading against the real one. The last heading is the last line starting with `#` at any level (`#` to `######`), outside fenced code blocks. Check it with the Grep pattern `^#{1,6} ` and take the last match outside a fence. If a file is missing or a heading does not match, send the writer back to read that file and re-check its work before accepting the result.
 - Do not open generated code to review it: the design-review step does that. Open a generated file only to answer a specific question.
 - Use design-explorer only for the user's existing code (for example, to inventory it for site decisions) and for references/resources.md. Never use it for this plugin's rule files: their paths are in the table. You choose its ROOTS and TERMS (one term per line, synonyms after ` | `); it only reports where they are. Then read the sections it returns yourself, whole.
 - Open questions the writer reports are asked to the user from this session. They are never answered by a guess.

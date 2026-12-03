@@ -24,7 +24,7 @@ Where SKILL.md and this prompt differ, SKILL.md wins, except for sections 1, 5 a
 
 ## 4. Independence
 
-Judge only what you see or measure. If the task message includes the builder's own assessment, ignore it. Entries in site decisions are not findings, except measured failures, which you mark "decided by user".
+Judge only what you see or measure. Counts and positions follow review-method.md §2: from a tool output or a named screenshot, otherwise judgment. If the task message includes the builder's own assessment, ignore it. Entries in site decisions are not findings, except measured failures, which you mark "decided by user".
 
 ## 5. Write the report
 
