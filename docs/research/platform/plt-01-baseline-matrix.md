@@ -24,56 +24,58 @@ source_count: 6
 
 ## Matrix
 
+Source for every row: S-01, web-features 3.48.0 (W3C WebDX Community Group), the dataset behind the Baseline badges on webstatus.dev and MDN. Status as of that version; re-check before quoting a date.
+
 Browser columns give the first version with full support of the feature as defined by web-features: C = Chrome and Edge desktop (Edge listed only where it differs), F = Firefox, S = Safari macOS (iOS listed only where it differs). A dash means no full support in the dataset. Source for every row: S-01.
 
 | Feature | web-features ID | Status | Newly since | Widely since | C | F | S | Safe-use rule |
 |---|---|---|---|---|---|---|---|---|
-| light-dark() | light-dark | widely | 2024-05-13 | 2026-11-13 | 123 | 120 | 17.5 | Use freely; requires `color-scheme` on the element or root to take effect. `source: pending` |
-| color-scheme | color-scheme | widely | 2022-02-03 | 2024-08-03 | 98 | 96 | 13 | Use freely; declare both schemes only when both are designed and tested. `source: pending` |
-| oklch() (Oklab and OkLCh) | oklab | widely | 2023-05-09 | 2025-11-09 | 111 | 113 | 15.4 | Use freely as the authoring space for tokens. `source: pending` |
-| color-mix() | color-mix | widely | 2023-05-09 | 2025-11-09 | 111 | 113 | 16.2 | Use freely. `source: pending` |
-| Relative color syntax | relative-color | newly | 2024-09-16 | not yet | 125 | 128 | 18 | Precede with a static colour declaration so older engines keep a legible value. `source: pending` |
-| contrast-color() | contrast-color | newly | 2026-04-10 | not yet | 147 | 146 | 26 | Precede with an explicit colour; still verify contrast against WCAG ratios, the function does not replace a contrast check. `source: pending` |
-| text-wrap: balance | text-wrap-balance | widely | 2024-05-13 | 2026-11-13 | 114 | 121 | 17.5 | Use on short headings; unbalanced wrapping is the fallback and is acceptable. `source: pending` |
-| text-wrap: pretty | text-wrap-pretty | limited | - | - | 117 | - | 26 | Enhancement only; never design copy length around it. `source: pending` |
-| text-wrap (shorthand, text-wrap-style) | text-wrap | newly | 2024-10-17 | not yet | 130 | 124 | 17.5 | Use the shorthand; the property-level values above set the real status. `source: pending` |
-| text-box (feature as a whole) | text-box | limited | - | - | 133 | - | 18.2 | See next row; the whole feature includes values not yet everywhere. `source: pending` |
-| text-box, text-box-trim, text-box-edge (properties) | text-box (compat keys) | newly | 2026-08-18 | not yet | 133 | 154 | 18.2 | Enhancement only: spacing must look acceptable untrimmed. `source: pending` |
-| size-adjust (@font-face descriptor) | font-size-adjust (compat key) | widely | 2023-09-18 | 2026-03-18 | 92 | 92 | 17 | Use freely to match fallback font size. `source: pending` |
-| ascent-override, descent-override, line-gap-override | font-metric-overrides | limited | - | - | 87 | 89 | - | Use together with size-adjust; Safari ignores them, so accept a small residual shift there. `source: pending` |
-| corner-shape | corner-shape | limited | - | - | 139 | - | - | Decoration only; plain border-radius must be the designed fallback. `source: pending` |
-| Container size queries | container-queries | widely | 2023-02-14 | 2025-08-14 | 105 | 110 | 16 | Use freely for component-level layout. `source: pending` |
-| Container style queries (custom properties) | container-style-queries | newly | 2026-05-19 | not yet | 111 | 151 | 18 | Use only for non-essential variants; default styles must be complete. `source: pending` |
-| :has() | has | widely | 2023-12-19 | 2026-06-19 | 105 | 121 | 15.4 | Use freely; keep selectors scoped for style-recalculation cost. `source: pending` |
-| CSS nesting | nesting | widely | 2023-12-11 | 2026-06-11 | 120 | 117 | 17.2 | Use freely. `source: pending` |
-| Subgrid | subgrid | widely | 2023-09-15 | 2026-03-15 | 117 | 71 | 16 | Use freely. `source: pending` |
-| @scope | scope | newly | 2026-03-24 | not yet | 143 | 146 | 26.4 | Do not rely on it for isolation yet; unscoped rules would leak in older engines. `source: pending` |
-| @layer (cascade layers) | cascade-layers | widely | 2022-03-14 | 2024-09-14 | 99 | 97 | 15.4 | Use freely. `source: pending` |
-| @property (registered custom properties) | registered-custom-properties | newly | 2024-07-09 | not yet | 85 | 128 | 16.4 | Use; unregistered custom properties still work, only typing and animation are lost. `source: pending` |
-| @starting-style | starting-style | newly | 2024-08-06 | not yet | 117 | 129 | 17.5 | Use for entry transitions; without it elements simply appear. `source: pending` |
-| Anchor positioning (feature as a whole) | anchor-positioning | limited | - | - | 157 | - | 27 | See next two rows. `source: pending` |
-| Anchor positioning core (anchor-name, anchor(), position-area, position-try-fallbacks) | anchor-positioning (compat keys) | newly | 2026-01-13 | not yet | 125 to 129 | 147 | 26 | Use for tooltips and menus only with a usable non-anchored fallback position. `source: pending` |
-| position-anchor property | anchor-positioning (compat key) | newly | 2026-09-14 | not yet | 151 | 151 | 27 | Treat as limited until more versions age in. `source: pending` |
-| Popover API | popover | newly | 2025-01-27 | not yet | 116 | 125 | 17 (iOS 18.3) | Use for non-modal overlays. `source: pending` |
-| dialog closedby attribute | dialog-closedby | limited | - | - | 134 | 141 | - | Script the light-dismiss behaviour or accept that Safari ignores it. `source: pending` |
-| Invoker commands (command, commandfor) | invoker-commands | newly | 2025-12-12 | not yet | 135 | 144 | 26.2 | Use with a small script fallback where the action is essential. `source: pending` |
-| Customizable select (appearance: base-select) | customizable-select | limited | - | - | 135 | - | 27 | Enhancement only; the native select is the fallback and must be acceptable. `source: pending` |
-| field-sizing | field-sizing | newly | 2026-06-16 | not yet | 123 | 152 | 26.2 | Use; fixed-size fields are the fallback. `source: pending` |
-| hidden="until-found" | hidden-until-found | limited | - | - | 102 | 148 | - | Do not hide essential content with it; Safari would keep it hidden from find-in-page. `source: pending` |
-| Exclusive details (name attribute) | details-name | newly | 2024-09-03 | not yet | 120 | 130 | 17.2 | Use; without it several panels can be open, which is harmless. `source: pending` |
-| View transitions, same-document | view-transitions | newly | 2025-10-14 | not yet | 111 | 144 | 18 | Feature-detect startViewTransition and update the DOM directly otherwise. `source: pending` |
-| View transitions, cross-document (@view-transition) | cross-document-view-transitions | limited | - | - | 126 | - | 18.2 | Pure enhancement; navigation must not depend on it. `source: pending` |
-| Scroll-driven animations | scroll-driven-animations | newly | 2026-10-27 | not yet | 115 | 159 | 26 | Wrap in @supports and keep content visible when the animation never runs. `source: pending` |
-| interpolate-size | interpolate-size | limited | - | - | 129 | - | - | Enhancement only; the element should open instantly elsewhere. `source: pending` |
-| calc-size() | calc-size | limited | - | - | 129 | - | - | Same as interpolate-size. `source: pending` |
-| dvh, svh, lvh (viewport unit variants) | viewport-unit-variants | widely | 2022-12-05 | 2025-06-05 | 108 | 101 | 15.4 | Use freely. `source: pending` |
-| env(safe-area-inset-*) | safe-area-inset | widely | 2020-01-15 | 2022-07-15 | 69 (Edge 79) | 65 | 11.1 (iOS 11.3) | Use freely; needs viewport-fit=cover to have non-zero values. `source: pending` |
-| Speculation rules | speculation-rules | limited | - | - | 109 | - | - | Add as an enhancement; other browsers ignore the script type. `source: pending` |
-| fetchpriority attribute | fetch-priority | newly | 2024-10-29 | not yet | 103 | 132 | 17.2 | Use on the likely LCP image; it is a hint and safe to ignore. `source: pending` |
-| loading="lazy" on iframes | loading-lazy (html.elements.iframe.loading) | widely | 2023-12-19 | 2026-06-19 | 77 (Edge 79) | 121 | 16.4 | Use freely for below-the-fold embeds. `source: pending` |
-| content-visibility | content-visibility | newly | 2025-09-15 | not yet | 108 | 130 | 26 | Use with contain-intrinsic-size; without support the page renders normally. `source: pending` |
-| Navigation API | navigation | newly | 2026-01-13 | not yet | 102 | 147 | 26.2 | Feature-detect window.navigation; keep History API code paths. `source: pending` |
-| dialog element (reference) | dialog | widely | 2022-03-14 | 2024-09-14 | 37 (Edge 79) | 98 | 15.4 | Use freely. `source: pending` |
+| light-dark() | light-dark | widely | 2024-05-13 | 2026-11-13 | 123 | 120 | 17.5 | Use freely; requires `color-scheme` on the element or root to take effect. |
+| color-scheme | color-scheme | widely | 2022-02-03 | 2024-08-03 | 98 | 96 | 13 | Use freely; declare both schemes only when both are designed and tested. |
+| oklch() (Oklab and OkLCh) | oklab | widely | 2023-05-09 | 2025-11-09 | 111 | 113 | 15.4 | Use freely as the authoring space for tokens. |
+| color-mix() | color-mix | widely | 2023-05-09 | 2025-11-09 | 111 | 113 | 16.2 | Use freely. |
+| Relative color syntax | relative-color | newly | 2024-09-16 | not yet | 125 | 128 | 18 | Precede with a static colour declaration so older engines keep a legible value. |
+| contrast-color() | contrast-color | newly | 2026-04-10 | not yet | 147 | 146 | 26 | Precede with an explicit colour; still verify contrast against WCAG ratios, the function does not replace a contrast check. |
+| text-wrap: balance | text-wrap-balance | widely | 2024-05-13 | 2026-11-13 | 114 | 121 | 17.5 | Use on short headings; unbalanced wrapping is the fallback and is acceptable. |
+| text-wrap: pretty | text-wrap-pretty | limited | - | - | 117 | - | 26 | Enhancement only; never design copy length around it. |
+| text-wrap (shorthand, text-wrap-style) | text-wrap | newly | 2024-10-17 | not yet | 130 | 124 | 17.5 | Use the shorthand; the property-level values above set the real status. |
+| text-box (feature as a whole) | text-box | limited | - | - | 133 | - | 18.2 | See next row; the whole feature includes values not yet everywhere. |
+| text-box, text-box-trim, text-box-edge (properties) | text-box (compat keys) | newly | 2026-08-18 | not yet | 133 | 154 | 18.2 | Enhancement only: spacing must look acceptable untrimmed. |
+| size-adjust (@font-face descriptor) | font-size-adjust (compat key) | widely | 2023-09-18 | 2026-03-18 | 92 | 92 | 17 | Use freely to match fallback font size. |
+| ascent-override, descent-override, line-gap-override | font-metric-overrides | limited | - | - | 87 | 89 | - | Use together with size-adjust; Safari ignores them, so accept a small residual shift there. |
+| corner-shape | corner-shape | limited | - | - | 139 | - | - | Decoration only; plain border-radius must be the designed fallback. |
+| Container size queries | container-queries | widely | 2023-02-14 | 2025-08-14 | 105 | 110 | 16 | Use freely for component-level layout. |
+| Container style queries (custom properties) | container-style-queries | newly | 2026-05-19 | not yet | 111 | 151 | 18 | Use only for non-essential variants; default styles must be complete. |
+| :has() | has | widely | 2023-12-19 | 2026-06-19 | 105 | 121 | 15.4 | Use freely; keep selectors scoped for style-recalculation cost. |
+| CSS nesting | nesting | widely | 2023-12-11 | 2026-06-11 | 120 | 117 | 17.2 | Use freely. |
+| Subgrid | subgrid | widely | 2023-09-15 | 2026-03-15 | 117 | 71 | 16 | Use freely. |
+| @scope | scope | newly | 2026-03-24 | not yet | 143 | 146 | 26.4 | Do not rely on it for isolation yet; unscoped rules would leak in older engines. |
+| @layer (cascade layers) | cascade-layers | widely | 2022-03-14 | 2024-09-14 | 99 | 97 | 15.4 | Use freely. |
+| @property (registered custom properties) | registered-custom-properties | newly | 2024-07-09 | not yet | 85 | 128 | 16.4 | Use; unregistered custom properties still work, only typing and animation are lost. |
+| @starting-style | starting-style | newly | 2024-08-06 | not yet | 117 | 129 | 17.5 | Use for entry transitions; without it elements simply appear. |
+| Anchor positioning (feature as a whole) | anchor-positioning | limited | - | - | 157 | - | 27 | See next two rows. |
+| Anchor positioning core (anchor-name, anchor(), position-area, position-try-fallbacks) | anchor-positioning (compat keys) | newly | 2026-01-13 | not yet | 125 to 129 | 147 | 26 | Use for tooltips and menus only with a usable non-anchored fallback position. |
+| position-anchor property | anchor-positioning (compat key) | newly | 2026-09-14 | not yet | 151 | 151 | 27 | Treat as limited until more versions age in. |
+| Popover API | popover | newly | 2025-01-27 | not yet | 116 | 125 | 17 (iOS 18.3) | Use for non-modal overlays. |
+| dialog closedby attribute | dialog-closedby | limited | - | - | 134 | 141 | - | Script the light-dismiss behaviour or accept that Safari ignores it. |
+| Invoker commands (command, commandfor) | invoker-commands | newly | 2025-12-12 | not yet | 135 | 144 | 26.2 | Use with a small script fallback where the action is essential. |
+| Customizable select (appearance: base-select) | customizable-select | limited | - | - | 135 | - | 27 | Enhancement only; the native select is the fallback and must be acceptable. |
+| field-sizing | field-sizing | newly | 2026-06-16 | not yet | 123 | 152 | 26.2 | Use; fixed-size fields are the fallback. |
+| hidden="until-found" | hidden-until-found | limited | - | - | 102 | 148 | - | Do not hide essential content with it; Safari would keep it hidden from find-in-page. |
+| Exclusive details (name attribute) | details-name | newly | 2024-09-03 | not yet | 120 | 130 | 17.2 | Use; without it several panels can be open, which is harmless. |
+| View transitions, same-document | view-transitions | newly | 2025-10-14 | not yet | 111 | 144 | 18 | Feature-detect startViewTransition and update the DOM directly otherwise. |
+| View transitions, cross-document (@view-transition) | cross-document-view-transitions | limited | - | - | 126 | - | 18.2 | Pure enhancement; navigation must not depend on it. |
+| Scroll-driven animations | scroll-driven-animations | newly | 2026-10-27 | not yet | 115 | 159 | 26 | Wrap in @supports and keep content visible when the animation never runs. |
+| interpolate-size | interpolate-size | limited | - | - | 129 | - | - | Enhancement only; the element should open instantly elsewhere. |
+| calc-size() | calc-size | limited | - | - | 129 | - | - | Same as interpolate-size. |
+| dvh, svh, lvh (viewport unit variants) | viewport-unit-variants | widely | 2022-12-05 | 2025-06-05 | 108 | 101 | 15.4 | Use freely. |
+| env(safe-area-inset-*) | safe-area-inset | widely | 2020-01-15 | 2022-07-15 | 69 (Edge 79) | 65 | 11.1 (iOS 11.3) | Use freely; needs viewport-fit=cover to have non-zero values. |
+| Speculation rules | speculation-rules | limited | - | - | 109 | - | - | Add as an enhancement; other browsers ignore the script type. |
+| fetchpriority attribute | fetch-priority | newly | 2024-10-29 | not yet | 103 | 132 | 17.2 | Use on the likely LCP image; it is a hint and safe to ignore. |
+| loading="lazy" on iframes | loading-lazy (html.elements.iframe.loading) | widely | 2023-12-19 | 2026-06-19 | 77 (Edge 79) | 121 | 16.4 | Use freely for below-the-fold embeds. |
+| content-visibility | content-visibility | newly | 2025-09-15 | not yet | 108 | 130 | 26 | Use with contain-intrinsic-size; without support the page renders normally. |
+| Navigation API | navigation | newly | 2026-01-13 | not yet | 102 | 147 | 26.2 | Feature-detect window.navigation; keep History API code paths. |
+| dialog element (reference) | dialog | widely | 2022-03-14 | 2024-09-14 | 37 (Edge 79) | 98 | 15.4 | Use freely. |
 
 ## Findings
 

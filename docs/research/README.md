@@ -15,6 +15,7 @@ This index covers the folders listed below. The other folders in `docs/research/
 - This is research, not rules. Nothing here enters `skills/` as a MUST without opening the source (decision 39).
 - `review/` and `seo/` rely on search excerpts, and their source tables say so.
 - `social/` checks social-media claims. Social posts are never a source; the primary source is credited (decision 36).
+- Baseline statuses in platform/ come from web-features 3.48.0; re-check them on webstatus.dev before relying on a date.
 
 ## Index
 
