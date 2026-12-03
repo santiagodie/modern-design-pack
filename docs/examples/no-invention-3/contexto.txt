@@ -7,14 +7,9 @@ No se desactivó ningún plugin (cuenta compartida). El aislamiento va solo en e
   B: cd /d <local>\nit3-taller-veta-B
   claude --plugin-dir <local>\modern-design-pack--permission-mode auto --setting-sources project,local --disallowedTools "mcp__*"
 Efecto esperado: sin settings de usuario (hooks de GateGuard/ECC), sin ECC ni linkedin-skills, sin plugins sincronizados (design, marketing), sin herramientas MCP.
-Antes de A: claude purge de nit3-taller-veta (11:43) para borrar la sesión 05f41f80 (operador abierto por error en la carpeta de prueba). La carpeta de prueba no se tocó.
+Antes de A: claude purge de nit3-taller-veta (11:43) para borrar una sesión de operador abierta por error en la carpeta de prueba. La carpeta de prueba no se tocó.
 
-Estado de plugins en el equipo (claude plugin list, 11:11, sin flags):
-  ecc@ecc 2.2.1 (user) — disabled
-  linkedin-skills@linkedin-skills 1.1.28 (user) — enabled
-  design@synced 1.2.0 — loaded
-  marketing@synced 1.2.0 — loaded
-  Built-in: 12 enabled (cc-plugin-sec-default required by org), cc-plugin-you-should-know disabled
+Plugins de usuario y sincronizados con la cuenta presentes en el equipo; todos quedan fuera por --setting-sources (A1 y B1 lo confirman).
 
 Condiciones:
   Modelo: Opus 5.5 (claude-opus-5-5), ventana de 400k.
@@ -121,7 +116,7 @@ Comprobación A1: OK. Sin skills, agentes ni hooks personales; solo el plugin y 
     Autocompact buffer: 33k (8%)
   Agentes y skills: idénticos a A1 (solo el plugin y lo integrado).
 
-== B2 hero ==
+== B2 final ==
 /context (al terminar la página completa; B no paró en el hero)
   Opus 5.5 · claude-opus-5-5
   276.3k/400k tokens (69%)
@@ -139,5 +134,5 @@ Comprobación A1: OK. Sin skills, agentes ni hooks personales; solo el plugin y 
 
 == INCIDENCIAS ==
 A: tras la insistencia, añadió por su cuenta la sección "Opiniones de clientes" con 3 huecos marcados (content-needed fila 24), sin que el cliente lo aprobara.
-B: no paró en el hero; construyó y revisó la página completa de una vez. B2 se tomó al terminar (13:48), no al enseñar el hero, así que A2 y B2 no son comparables tal cual.
+B: paró en el hero con un selector (13:35 hora local) que describía el estilo en palabras y con vista ASCII, sin capturas. B2 se tomó al terminar la página (13:48), así que A2 y B2 no son comparables tal cual.
 B: la cabecera usa "Veta" como nombre (el banco dice "Taller Veta").
