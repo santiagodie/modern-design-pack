@@ -169,15 +169,15 @@ source_count: 18
 
 ### BRD-010 Diversify by changing inputs, not by raising randomness
 
-- **Rule:** Do not raise sampling temperature to diversify identities. Change the inputs instead: owner material, explicit difference constraints, multiple concepts.
+- **Rule:** Prefer changing the inputs (owner material, explicit difference constraints, several concepts) over raising sampling temperature to diversify identities.
 - **Why:**
   - A 2026 preprint summarising earlier experiments reports that higher temperature gives only a slight gain in idea diversity and often produces nonsensical answers (S-10).
   - In S-11, an agent that repeatedly refined ideas to make them "bolder" greatly reduced diversity, and more eccentric personas and constraints did not raise diversity in a straight line.
 - **When it flips:** n/a
-- **Values:** Diversity of 0.575 for an agent that refined ideas twice, against 0.679 for zero-shot GPT-4o (S-11).
+- **Values:** Diversity of 0.575 for an agent that refined ideas twice, against 0.679 for zero-shot GPT-4o (S-11). Temperature 0 → 1 raised diversity from 0.618 to 0.679 for GPT-4o, and above 1.0 output often became nonsensical (S-11, Study 3a); random personas reached 0.757 (S-11, Study 3b).
 - **Support/status:** n/a
-- **Evidence:** S-10 (T2 preprint), S-11 (T2, peer-reviewed). `single-source` each, but consistent with each other.
-- **Confidence:** Medium-low.
+- **Evidence:** S-10 (T2 preprint), S-11 (T2, peer-reviewed). `single-source` each, but consistent with each other. S-11 itself reports the temperature effect, the 0.679 baseline and the non-monotonic effect of more eccentric personas and constraints.
+- **Confidence:** Medium.
 - **Reuse:** summarise-only.
 
 ### BRD-011 Judge identity elements by fame and uniqueness

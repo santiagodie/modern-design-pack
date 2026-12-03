@@ -214,7 +214,7 @@ source_count: 17
 
 - **Rule:** Make submission idempotent on the server (deduplicate repeated requests) and, on the client, ignore repeated clicks while a submission is in progress instead of using `disabled`.
 - **Why:** Many users click repeatedly; duplicate orders or messages are costly. Scripts can fail, so the client alone cannot guarantee it.
-- **When it flips:** No flip recorded in the sources; Fluent disables submit (see Conflicts).
+- **When it flips:** No flip recorded in the sources; Fluent disables submit (S-18, see CMP-016).
 - **Values:** none
 - **Support/status:** n/a
 - **Evidence:** S-06 (T1), S-09 (T3); conflicting on client tactic, agreeing on server protection
@@ -261,7 +261,7 @@ source_count: 17
 | When to validate | Validate on submit; not on blur or while typing (S-01) | Validate inline during entry, not just on submit (S-06) | Resolved by D1 (2026-12-03): Validate on submit by default. For fields whose format isn't obvious, also validate when the field loses focus. Once a field has shown an error, re-check it as the user types and remove the error as soon as the value is valid. |
 | How to mark required fields | Mark only optional fields, never use asterisks (S-05) | Asterisk on every required field plus a note explaining it (S-06); mark required, optionally also optional (NN/g 2019 via S-08); mark both (Baymard 2018 via S-08) | Unresolved. Both are WCAG-valid for mixed forms (S-08). Baymard's 32% error figure (via S-08) favours explicit required marking for e-commerce; GOV.UK's choice is untested against it publicly. |
 | Native HTML validation and `required` | Turn it off with `novalidate`; do not add `required` (S-01) | Use `required` so browsers prompt and focus missing fields (S-06); expose required state with `required` or `aria-required` (S-08) | Split: S-01 itself asks for research on whether omitting `required` harms screen reader users. A plugin can use custom messages with `novalidate` and still set `aria-required="true"` `[inference]`. |
-| Disable submit after first click | Disable and relabel it (S-06) | Do not disable; use `preventDefault()` and handle duplicates on the server (S-09) | Resolved: ignore repeated clicks while submitting; Fluent disagrees. |
+| Disable submit after first click | Disable and relabel it (S-06) | Do not disable; use `preventDefault()` and handle duplicates on the server (S-09) | Resolved: ignore repeated clicks while submitting; Fluent (S-18) disagrees. |
 | Placeholder for format hints | Hint text only; never a placeholder (S-04) | Format hints "with text or a placeholder" for numeric fields (S-06) | A: S-04 lists concrete failure mechanisms (disappearance, screen reader support, contrast), and S-06 itself warns against placeholders as labels. |
 | Preventing iOS zoom | Set field text to 16 px (S-07) | `maximum-scale=1` in the viewport (reader comments on S-07) | A: the viewport workaround blocks zoom in browsers that honour it `[inference]`; S-07 comments note iOS 10+ ignores it for pinch zoom. |
 

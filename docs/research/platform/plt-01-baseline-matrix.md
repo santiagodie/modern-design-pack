@@ -26,7 +26,7 @@ source_count: 6
 
 Source for every row: S-01, web-features 3.48.0 (W3C WebDX Community Group), the dataset behind the Baseline badges on webstatus.dev and MDN. Status as of that version; re-check before quoting a date.
 
-Browser columns give the first version with full support of the feature as defined by web-features: C = Chrome and Edge desktop (Edge listed only where it differs), F = Firefox, S = Safari macOS (iOS listed only where it differs). A dash means no full support in the dataset. Source for every row: S-01.
+Browser columns give the first version with full support of the feature as defined by web-features: C = Chrome and Edge desktop (Edge listed only where it differs), F = Firefox, S = Safari macOS (iOS listed only where it differs). A dash means no full support in the dataset.
 
 | Feature | web-features ID | Status | Newly since | Widely since | C | F | S | Safe-use rule |
 |---|---|---|---|---|---|---|---|---|
