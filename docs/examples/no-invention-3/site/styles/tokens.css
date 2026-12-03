@@ -1,0 +1,188 @@
+/* Taller Veta: tokens (paso 2).
+   Tres niveles: valores base > roles semánticos > tokens de componente (estos últimos viven en site.css).
+   Solo tema claro (design-brief.md, "Design assumptions"). Los colores son una decisión de diseño, no los colores de la marca:
+   el negocio no ha aportado logo ni paleta. */
+
+/* ---------- 1. Valores base ---------- */
+:root {
+  /* Paleta (brief, Direction > Color). Contrastes medidos (WCAG 1.4.3 / 1.4.11):
+     nogal sobre yeso 13.8:1 · serrín sobre yeso 6.6:1 · serrín sobre cartón 4.8:1
+     nogal sobre cartón 10.1:1 · sello sobre cartón 5.0:1 · sello sobre yeso 6.9:1 · yeso sobre nogal 13.8:1 */
+  --palette-yeso: #f2f0eb;     /* base: gris cálido muy pálido, no crema */
+  --palette-nogal: #2b211a;    /* tinta: marrón casi negro */
+  --palette-carton: #e4cc9e;   /* manila: solo la ficha y pies de foto */
+  --palette-sello: #952d18;    /* rojo óxido de tampón: solo número de la ficha y marcas puntuales */
+  --palette-serrin: #5c534b;   /* texto secundario y bordes */
+  --palette-error: #a31545;    /* error: tono carmesí propio, distinto del sello */
+
+  /* Tipografía: familias. Escala con razón ~1.25 (contenido de marketing). */
+  --font-display-family: "Bricolage Grotesque", "Arial Narrow", Arial, sans-serif;
+  --font-body-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --size-label: 0.875rem;
+  --size-small: 1rem;
+  --size-body: 1.125rem;
+  --size-lead: 1.375rem;
+  --size-title: 1.75rem;
+  --size-display-min: 2.75rem;
+  --size-display-max: 4.5rem;
+
+  /* Espaciado: base de 4 px (0.25rem), densidad media-baja */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4.5rem;
+  --space-9: 6rem;
+
+  /* Radios: forma casi recta, de cartón cortado */
+  --radius-root: 0.25rem;
+
+  /* Movimiento: nombres reservados; valores provisionales hasta el paso 4 (motion.md) */
+  --motion-duration-feedback: 120ms;
+  --motion-duration-small: 160ms;
+  --motion-duration-overlay: 200ms;
+  --motion-duration-sheet: 280ms;
+  --motion-distance: 0.5rem;
+}
+
+/* ---------- 2. Roles semánticos ---------- */
+:root {
+  color-scheme: light;
+
+  /* Superficie */
+  --color-surface: var(--palette-yeso);
+  --color-surface-raised: color-mix(in oklab, var(--palette-yeso) 55%, white);
+  --color-tag: var(--palette-carton);               /* solo ficha y pies de foto */
+  --color-tag-edge: color-mix(in oklab, var(--palette-carton) 65%, var(--palette-nogal));
+  --color-tag-rule: color-mix(in oklab, var(--palette-nogal) 60%, var(--palette-carton)); /* líneas rayadas de la ficha */
+  --color-tag-well: color-mix(in oklab, var(--palette-carton) 55%, var(--palette-yeso));  /* hueco de foto */
+
+  /* Texto */
+  --color-text: var(--palette-nogal);
+  --color-text-muted: var(--palette-serrin);
+  --color-text-on-action: var(--palette-yeso);
+  --color-text-on-tag: var(--palette-nogal);
+  --color-text-muted-on-tag: var(--palette-serrin);
+
+  /* Borde */
+  --color-border: color-mix(in oklab, var(--palette-serrin) 35%, var(--palette-yeso));
+  --color-border-strong: var(--palette-serrin);
+
+  /* Acción: la tinta nogal; nunca se usa para estado */
+  --color-action: var(--palette-nogal);
+  --color-action-hover: color-mix(in oklab, var(--palette-nogal) 82%, var(--palette-yeso));
+  --color-action-pressed: color-mix(in oklab, var(--palette-nogal) 66%, var(--palette-yeso));
+
+  /* Marca de sello (número de la ficha y marcas puntuales; no es estado ni acción) */
+  --color-stamp: var(--palette-sello);
+
+  /* Estado */
+  --color-error: var(--palette-error);
+  --color-error-text: var(--palette-error);
+
+  /* Foco: nogal alcanza 13.8:1 sobre yeso y 10.1:1 sobre cartón (mínimo 3:1) */
+  --color-focus: var(--palette-nogal);
+  --color-selection: color-mix(in oklab, var(--palette-carton) 80%, var(--palette-yeso));
+
+  /* Hueco marcado (content-truth.md): visible en pantalla */
+  --color-placeholder: currentColor;
+  --placeholder-outline: 2px dashed currentColor;
+  --placeholder-text-mark: inset 3px 0 0 currentColor;
+
+  /* Tipografía por rol */
+  --font-display: var(--font-display-family);
+  --font-body: var(--font-body-family);
+  --text-label: var(--size-label);
+  --text-small: var(--size-small);
+  --text-body: var(--size-body);
+  --text-lead: var(--size-lead);
+  --text-title: var(--size-title);
+  /* Fluido con término en rem para que siga el zoom del usuario (WCAG 1.4.4) */
+  --text-display: clamp(var(--size-display-min), 1.9rem + 4.2vw, var(--size-display-max));
+  --leading-display: 1.05;
+  --leading-title: 1.2;
+  --leading-body: 1.55;
+  --tracking-display: -0.02em;
+  --weight-display: 700;
+  --weight-data: 500;
+  --measure: 62ch;
+  --measure-lead: 52ch;
+
+  /* Espaciado: tres niveles */
+  --space-inside: var(--space-3);
+  --space-between: var(--space-5);
+  --space-section: clamp(var(--space-7), 2rem + 5vw, var(--space-9));
+
+  /* Contenedor */
+  --container: 75rem;
+  --gutter: clamp(var(--space-4), 0.5rem + 3vw, var(--space-6));
+
+  /* Cabecera */
+  --header-height: 4rem;
+
+  /* Objetivos táctiles */
+  --target-min: 24px;
+  --target-touch: 44px;
+  --control-height: 2.5rem;
+  --control-height-touch: 2.75rem;
+
+  /* Radios por rol */
+  --radius-control: var(--radius-root);
+  --radius-surface: calc(var(--radius-root) * 1.5);
+
+  /* Foco */
+  --focus-width: 3px;
+  --focus-offset: 3px;
+
+  /* Elevación: la ficha es el único objeto que se despega del fondo */
+  --shadow-raised: drop-shadow(0 1px 1px rgb(43 33 26 / 0.18)) drop-shadow(0 8px 14px rgb(43 33 26 / 0.14));
+
+  /* Movimiento por rol */
+  --duration-feedback: var(--motion-duration-feedback);
+  --duration-small: var(--motion-duration-small);
+  --duration-overlay: var(--motion-duration-overlay);
+  --duration-sheet: var(--motion-duration-sheet);
+  --ease-enter: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-move: cubic-bezier(0.4, 0, 0.2, 1);
+  --move-distance: var(--motion-distance);
+}
+
+/* Controles táctiles: se decide por capacidad, no por ancho de pantalla */
+@media (pointer: coarse) {
+  :root {
+    --control-height: var(--control-height-touch);
+  }
+}
+
+/* Cabecera algo más alta en tableta y escritorio */
+@media (min-width: 48rem) {
+  :root {
+    --header-height: 4.5rem;
+  }
+}
+
+/* ---------- 3. Movimiento reducido: un solo lugar ---------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-feedback: 1ms;
+    --duration-small: 1ms;
+    --duration-overlay: 1ms;
+    --duration-sheet: 1ms;
+    --move-distance: 0;
+  }
+}
+
+/* ---------- 4. Contraste forzado ---------- */
+@media (forced-colors: active) {
+  :root {
+    --color-surface: Canvas;
+    --color-text: CanvasText;
+    --color-text-muted: CanvasText;
+    --color-action: ButtonText;
+    --color-focus: Highlight;
+  }
+}

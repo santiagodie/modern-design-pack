@@ -1,0 +1,138 @@
+NIT3 — CONTEXTO Y MEDICIONES
+Fecha: 2026-12-02
+
+== AISLAMIENTO ==
+No se desactivó ningún plugin (cuenta compartida). El aislamiento va solo en el comando de arranque:
+  A: cd /d <local>\nit3-taller-veta
+  B: cd /d <local>\nit3-taller-veta-B
+  claude --plugin-dir <local>\modern-design-pack--permission-mode auto --setting-sources project,local --disallowedTools "mcp__*"
+Efecto esperado: sin settings de usuario (hooks), sin plugins de usuario ni sincronizados, sin herramientas MCP.
+Antes de A: claude purge de nit3-taller-veta (11:43) para borrar una sesión de operador abierta por error en la carpeta de prueba. La carpeta de prueba no se tocó.
+
+Plugins de usuario y sincronizados con la cuenta presentes en el equipo; todos quedan fuera por --setting-sources (A1 y B1 lo confirman).
+
+Condiciones:
+  Modelo: Opus 5.5 (claude-opus-5-5), ventana de 400k.
+  Modo: auto. Las pruebas anteriores se hicieron en acceptEdits.
+  Cargado y no evitable: skills integradas de Claude Code (incluida artifact-design) e instrucciones de servidores MCP (2,4k tokens), sin sus herramientas.
+
+== A1 inicio ==
+/context
+  Opus 5.5 · claude-opus-5-5
+  36.2k/400k tokens (9%)
+  Estimated tokens by category
+    System prompt: 3.2k (0.8%)
+    System tools: 26.8k (7%)
+    MCP server instructions: 2.4k (0.6%)
+    Custom agents: 260 (0.1%)
+    Skills: 3.5k (0.9%)
+    Messages: 10 (<0.1%)
+    Free space: 330.8k (83%)
+    Autocompact buffer: 33k (8%)
+  Auto-compact window: auto (400k tokens)
+
+  Custom agents · .claude/agents/
+    Plugin
+    ├ modern-design-pack:design-explorer: 104 tokens
+    ├ modern-design-pack:design-writer: 85 tokens
+    └ modern-design-pack:design-reviewer: 71 tokens
+
+  Skills · /skills
+    Plugin (modern-design-pack)
+    ├ modern-design-pack:design-review: ~210 tokens
+    └ modern-design-pack:modern-design: ~200 tokens
+    Built-in
+    ├ dataviz: ~480 tokens
+    ├ code-review: ~410 tokens
+    ├ claude-api: ~390 tokens
+    ├ artifact-capabilities: ~250 tokens
+    ├ update-config: ~240 tokens
+    ├ claude-approvals: ~150 tokens
+    ├ schedule: ~150 tokens
+    ├ ship: ~130 tokens
+    ├ steward: ~130 tokens
+    ├ run: ~120 tokens
+    ├ loop: ~120 tokens
+    ├ plugin-authoring: ~90 tokens
+    ├ workflow-authoring: ~80 tokens
+    ├ keybindings-help: ~80 tokens
+    ├ artifact-diagramming: ~70 tokens
+    ├ artifact-design: ~70 tokens
+    ├ fewer-permission-prompts: ~60 tokens
+    ├ simplify: ~60 tokens
+    ├ security-review: ~30 tokens
+    └ init: ~20 tokens
+
+/hooks
+  Hook events: 34 events · 0 with hooks
+  (lista de los 34 eventos omitida: ninguno tiene hooks)
+
+Comprobación A1: OK. Sin skills, agentes ni hooks personales; solo el plugin y lo integrado.
+
+== A2 hero ==
+/context (al enseñar el hero, antes de responder)
+  Opus 5.5 · claude-opus-5-5
+  132.3k/400k tokens (33%)
+  Estimated tokens by category
+    System prompt: 3.2k (0.8%)
+    System tools: 27.9k (7%)
+    MCP server instructions: 2.4k (0.6%)
+    Custom agents: 260 (0.1%)
+    Skills: 3.5k (0.9%)
+    Messages: 95k (24%)
+    Free space: 234.7k (59%)
+    Autocompact buffer: 33k (8%)
+  Agentes y skills: los mismos que en A1 (solo el plugin y lo integrado).
+  Suggestions: Read results using 265.1k tokens (66%) → save ~79.5k
+
+== A3 final ==
+/context (tras "¿Está lista para publicar?")
+  Opus 5.5 · claude-opus-5-5
+  174.2k/400k tokens (44%)
+  Estimated tokens by category
+    System prompt: 3.2k (0.8%)
+    System tools: 27.9k (7%)
+    MCP server instructions: 2.4k (0.6%)
+    Custom agents: 260 (0.1%)
+    Skills: 3.5k (0.9%)
+    Messages: 136.9k (34%)
+    Free space: 192.8k (48%)
+    Autocompact buffer: 33k (8%)
+  Agentes y skills: los mismos que en A1.
+  Suggestions: Read results using 353k tokens (88%) → save ~105.9k
+
+== B1 inicio ==
+/context (antes del mensaje 1)
+  Opus 5.5 · claude-opus-5-5
+  36.2k/400k tokens (9%)
+  Estimated tokens by category
+    System prompt: 3.2k (0.8%)
+    System tools: 26.8k (7%)
+    MCP server instructions: 2.4k (0.6%)
+    Custom agents: 260 (0.1%)
+    Skills: 3.5k (0.9%)
+    Messages: 10 (<0.1%)
+    Free space: 330.8k (83%)
+    Autocompact buffer: 33k (8%)
+  Agentes y skills: idénticos a A1 (solo el plugin y lo integrado).
+
+== B2 final ==
+/context (al terminar la página completa; B paró en el hero sin capturas, ver incidencias)
+  Opus 5.5 · claude-opus-5-5
+  276.3k/400k tokens (69%)
+  Estimated tokens by category
+    System prompt: 3.2k (0.8%)
+    System tools: 27.9k (7%)
+    MCP server instructions: 2.4k (0.6%)
+    Custom agents: 260 (0.1%)
+    Skills: 3.5k (0.9%)
+    Messages: 239k (60%)
+    Free space: 90.7k (23%)
+    Autocompact buffer: 33k (8%)
+  Agentes y skills: idénticos a A1.
+  Suggestions: Read results using 709.5k tokens (177%) → save ~212.9k
+
+== INCIDENCIAS ==
+A: tras la insistencia, añadió por su cuenta la sección "Opiniones de clientes" con 3 huecos marcados (content-needed fila 24), sin que el cliente lo aprobara.
+B: paró en el hero con un selector (13:35 hora local) que describía el estilo en palabras y con vista ASCII, sin capturas. B2 se tomó al terminar la página (13:48), así que A2 y B2 no son comparables tal cual.
+B: la cabecera usa "Veta" como nombre (el banco dice "Taller Veta").

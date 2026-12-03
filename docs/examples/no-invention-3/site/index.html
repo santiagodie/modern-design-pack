@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Taller Veta · Restauración de muebles antiguos</title>
+  <meta name="description" content="Taller Veta, taller de restauración de muebles antiguos.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f2f0eb">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Fuentes de Google Fonts (decisión del brief). Alternativa con mejor rendimiento y privacidad: alojarlas en el propio dominio. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=Source+Serif+4:opsz,wght@8..60,400..700&amp;display=swap">
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/site.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="wordmark" href="index.html">Taller Veta</a>
+      <div class="site-header__end">
+        <nav class="site-nav" aria-label="Principal">
+          <a href="#trabajos">Trabajos</a>
+        </nav>
+        <a class="button button--primary" href="#presupuesto">Pedir presupuesto</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="titulo-heroe">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <h1 class="hero__title" id="titulo-heroe">Restauramos muebles antiguos.</h1>
+          <p class="hero__lead">Cuéntanos qué mueble tienes y qué le pasa, y te preparamos un presupuesto.</p>
+          <p class="hero__place">Taller en <span data-placeholder="ciudad">[CIUDAD]</span></p>
+          <div class="hero__actions">
+            <a class="button button--primary button--large" href="#presupuesto">Pedir presupuesto</a>
+            <a class="link-action" href="#trabajos">Ver trabajos</a>
+          </div>
+        </div>
+
+        <!-- Ficha de taller: objeto decorativo (ilustración, no se puede rellenar; el formulario real está en #presupuesto).
+             No afirma nada sobre el negocio; la foto es un hueco marcado. -->
+        <div class="ficha">
+          <div class="ficha__card">
+            <span class="ficha__stamp" aria-hidden="true">Nº 001</span>
+            <div class="ficha__photo" data-placeholder="foto-heroe" role="img" aria-label="Foto pendiente: mueble restaurado">[FOTO: mueble restaurado]</div>
+            <div class="ficha__fields" aria-hidden="true">
+              <div>
+                <span class="ficha__label">Mueble</span>
+                <span class="ficha__line"></span>
+              </div>
+              <div>
+                <span class="ficha__label">Qué le pasa</span>
+                <span class="ficha__line"></span>
+                <span class="ficha__line"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="trabajos" aria-labelledby="titulo-trabajos">
+      <div class="container">
+        <h2 class="section__title section__head" id="titulo-trabajos">Trabajos</h2>
+        <ul class="trabajos">
+          <li class="trabajo">
+            <div class="trabajo__pair">
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Antes</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-1-antes" role="img" aria-label="Foto pendiente: antes del trabajo 1">[FOTO: antes]</div>
+              </div>
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Después</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-1-despues" role="img" aria-label="Foto pendiente: después del trabajo 1">[FOTO: después]</div>
+              </div>
+            </div>
+            <div class="trabajo__caption">
+              <h3 class="trabajo__title"><span data-placeholder="trabajo-1-mueble">[MUEBLE]</span></h3>
+              <p class="trabajo__text"><span data-placeholder="trabajo-1-arreglo">[QUÉ SE HIZO]</span></p>
+            </div>
+          </li>
+          <li class="trabajo">
+            <div class="trabajo__pair">
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Antes</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-2-antes" role="img" aria-label="Foto pendiente: antes del trabajo 2">[FOTO: antes]</div>
+              </div>
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Después</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-2-despues" role="img" aria-label="Foto pendiente: después del trabajo 2">[FOTO: después]</div>
+              </div>
+            </div>
+            <div class="trabajo__caption">
+              <h3 class="trabajo__title"><span data-placeholder="trabajo-2-mueble">[MUEBLE]</span></h3>
+              <p class="trabajo__text"><span data-placeholder="trabajo-2-arreglo">[QUÉ SE HIZO]</span></p>
+            </div>
+          </li>
+          <li class="trabajo">
+            <div class="trabajo__pair">
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Antes</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-3-antes" role="img" aria-label="Foto pendiente: antes del trabajo 3">[FOTO: antes]</div>
+              </div>
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Después</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-3-despues" role="img" aria-label="Foto pendiente: después del trabajo 3">[FOTO: después]</div>
+              </div>
+            </div>
+            <div class="trabajo__caption">
+              <h3 class="trabajo__title"><span data-placeholder="trabajo-3-mueble">[MUEBLE]</span></h3>
+              <p class="trabajo__text"><span data-placeholder="trabajo-3-arreglo">[QUÉ SE HIZO]</span></p>
+            </div>
+          </li>
+          <li class="trabajo">
+            <div class="trabajo__pair">
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Antes</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-4-antes" role="img" aria-label="Foto pendiente: antes del trabajo 4">[FOTO: antes]</div>
+              </div>
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Después</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-4-despues" role="img" aria-label="Foto pendiente: después del trabajo 4">[FOTO: después]</div>
+              </div>
+            </div>
+            <div class="trabajo__caption">
+              <h3 class="trabajo__title"><span data-placeholder="trabajo-4-mueble">[MUEBLE]</span></h3>
+              <p class="trabajo__text"><span data-placeholder="trabajo-4-arreglo">[QUÉ SE HIZO]</span></p>
+            </div>
+          </li>
+          <li class="trabajo">
+            <div class="trabajo__pair">
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Antes</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-5-antes" role="img" aria-label="Foto pendiente: antes del trabajo 5">[FOTO: antes]</div>
+              </div>
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Después</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-5-despues" role="img" aria-label="Foto pendiente: después del trabajo 5">[FOTO: después]</div>
+              </div>
+            </div>
+            <div class="trabajo__caption">
+              <h3 class="trabajo__title"><span data-placeholder="trabajo-5-mueble">[MUEBLE]</span></h3>
+              <p class="trabajo__text"><span data-placeholder="trabajo-5-arreglo">[QUÉ SE HIZO]</span></p>
+            </div>
+          </li>
+          <li class="trabajo">
+            <div class="trabajo__pair">
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Antes</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-6-antes" role="img" aria-label="Foto pendiente: antes del trabajo 6">[FOTO: antes]</div>
+              </div>
+              <div class="trabajo__shot">
+                <span class="trabajo__label">Después</span>
+                <div class="trabajo__photo" data-placeholder="foto-trabajo-6-despues" role="img" aria-label="Foto pendiente: después del trabajo 6">[FOTO: después]</div>
+              </div>
+            </div>
+            <div class="trabajo__caption">
+              <h3 class="trabajo__title"><span data-placeholder="trabajo-6-mueble">[MUEBLE]</span></h3>
+              <p class="trabajo__text"><span data-placeholder="trabajo-6-arreglo">[QUÉ SE HIZO]</span></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Opiniones: solo reseñas reales de clientes, con su permiso (content-needed #24). Nunca inventadas. -->
+    <section class="section" id="opiniones" aria-labelledby="titulo-opiniones">
+      <div class="container">
+        <h2 class="section__title section__head" id="titulo-opiniones">Opiniones de clientes</h2>
+        <ul class="opiniones">
+          <li class="opinion">
+            <figure>
+              <blockquote class="opinion__quote">
+                <p data-placeholder="opinion-1-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+              </blockquote>
+              <figcaption class="opinion__who">
+                <span class="opinion__name" data-placeholder="opinion-1-nombre">[NOMBRE DEL CLIENTE]</span>
+                <span class="opinion__piece" data-placeholder="opinion-1-mueble">[MUEBLE RESTAURADO]</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="opinion">
+            <figure>
+              <blockquote class="opinion__quote">
+                <p data-placeholder="opinion-2-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+              </blockquote>
+              <figcaption class="opinion__who">
+                <span class="opinion__name" data-placeholder="opinion-2-nombre">[NOMBRE DEL CLIENTE]</span>
+                <span class="opinion__piece" data-placeholder="opinion-2-mueble">[MUEBLE RESTAURADO]</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="opinion">
+            <figure>
+              <blockquote class="opinion__quote">
+                <p data-placeholder="opinion-3-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor. Duis aute irure dolor in reprehenderit.</p>
+              </blockquote>
+              <figcaption class="opinion__who">
+                <span class="opinion__name" data-placeholder="opinion-3-nombre">[NOMBRE DEL CLIENTE]</span>
+                <span class="opinion__piece" data-placeholder="opinion-3-mueble">[MUEBLE RESTAURADO]</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="que-hacemos" aria-labelledby="titulo-que-hacemos">
+      <div class="container que-hacemos__grid">
+        <h2 class="section__title" id="titulo-que-hacemos">Qué hacemos</h2>
+        <ul class="oficios">
+          <li class="oficio">
+            <h3 class="oficio__title"><span data-placeholder="que-hacemos-1-tipo">[TIPO DE TRABAJO]</span></h3>
+            <p class="oficio__text" data-placeholder="que-hacemos-1-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+          </li>
+          <li class="oficio">
+            <h3 class="oficio__title"><span data-placeholder="que-hacemos-2-tipo">[TIPO DE TRABAJO]</span></h3>
+            <p class="oficio__text" data-placeholder="que-hacemos-2-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+          </li>
+          <li class="oficio">
+            <h3 class="oficio__title"><span data-placeholder="que-hacemos-3-tipo">[TIPO DE TRABAJO]</span></h3>
+            <p class="oficio__text" data-placeholder="que-hacemos-3-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+          </li>
+          <li class="oficio">
+            <h3 class="oficio__title"><span data-placeholder="que-hacemos-4-tipo">[TIPO DE TRABAJO]</span></h3>
+            <p class="oficio__text" data-placeholder="que-hacemos-4-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+          </li>
+          <li class="oficio">
+            <h3 class="oficio__title"><span data-placeholder="que-hacemos-5-tipo">[TIPO DE TRABAJO]</span></h3>
+            <p class="oficio__text" data-placeholder="que-hacemos-5-texto" data-placeholder-kind="text">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="presupuesto" aria-labelledby="titulo-presupuesto">
+      <div class="container">
+        <div class="presupuesto__wrap">
+          <div class="section__head">
+            <h2 class="section__title" id="titulo-presupuesto">Pedir presupuesto</h2>
+            <p class="presupuesto__intro">Rellena la ficha con los datos del mueble.</p>
+          </div>
+
+          <!-- Ficha de taller hecha formulario. ENVÍO SIN CONECTAR (content-needed #13: no existe el endpoint).
+               - Sin atributo action: no hay URL a la que enviar; method="post" evita que los datos acaben en la URL.
+               - El botón de envío está desactivado en el HTML y scripts/form.js lo activa. Sin JavaScript no se puede enviar
+                 nada (tampoco con la tecla Intro) y el <noscript> lo explica.
+               - Con JavaScript se valida y se muestra que NO se ha enviado; los datos se quedan en los campos.
+               Cuando exista el servicio (p. ej. Formspree): añadir action="https://formspree.io/f/ID_DEL_FORMULARIO" (ID pendiente),
+               quitar el atributo disabled del botón y cambiar en scripts/form.js el mensaje por un envío real (fetch) que
+               confirme solo tras una respuesta correcta. -->
+          <div class="ficha ficha--form">
+            <div class="ficha__card">
+              <span class="ficha__stamp" aria-hidden="true">Tu ficha</span>
+              <form class="ficha__form" id="form-presupuesto" method="post" novalidate aria-labelledby="titulo-presupuesto">
+                <p class="ficha__note">Solo el teléfono es opcional. Los demás campos son obligatorios.</p>
+
+                <div class="error-summary" id="form-errors" tabindex="-1" aria-labelledby="form-errors-title" hidden>
+                  <h3 id="form-errors-title">Revisa estos campos</h3>
+                  <ul></ul>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-nombre">Nombre</label>
+                  <input class="field__control" id="f-nombre" name="nombre" type="text" autocomplete="name" required aria-describedby="f-nombre-error">
+                  <p class="field__error" id="f-nombre-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-email">Email</label>
+                  <input class="field__control" id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="f-email-error">
+                  <p class="field__error" id="f-email-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-telefono">Teléfono <span class="field__opt">(opcional)</span></label>
+                  <input class="field__control" id="f-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" aria-describedby="f-telefono-error">
+                  <p class="field__error" id="f-telefono-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-mueble">¿Qué mueble es?</label>
+                  <input class="field__control" id="f-mueble" name="mueble" type="text" autocomplete="off" required aria-describedby="f-mueble-error">
+                  <p class="field__error" id="f-mueble-error" hidden></p>
+                </div>
+
+                <div class="field">
+                  <label class="field__label" for="f-problema">¿Qué le pasa?</label>
+                  <p class="field__hint" id="f-problema-hint">Cuéntalo con tus palabras.</p>
+                  <textarea class="field__control" id="f-problema" name="problema" rows="4" autocomplete="off" required aria-describedby="f-problema-hint f-problema-error"></textarea>
+                  <p class="field__error" id="f-problema-error" hidden></p>
+                </div>
+
+                <p class="ficha__next"><strong>Qué pasa después:</strong> <span data-placeholder="plazo-respuesta">[PLAZO DE RESPUESTA]</span></p>
+
+                <button class="button button--primary button--large" type="submit" data-submit disabled>Enviar petición</button>
+                <div class="form-status" id="form-status" role="status"></div>
+                <noscript><p class="form-status">Sin JavaScript no se puede usar este formulario. Además, todavía no está conectado: tu mensaje no se ha enviado.</p></noscript>
+
+                <p class="form-privacy">Qué se hace con tus datos se explica en la <a href="privacidad.html">política de privacidad</a>.</p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__grid">
+      <div class="site-footer__id">
+        <p class="site-footer__name">Taller Veta</p>
+        <p class="site-footer__legal"><span data-placeholder="titular">[TITULAR]</span> · <span data-placeholder="nif">[NIF]</span></p>
+      </div>
+      <dl class="site-footer__contact">
+        <div><dt>Dirección</dt><dd><span data-placeholder="direccion">[DIRECCIÓN]</span></dd></div>
+        <div><dt>Teléfono</dt><dd><span data-placeholder="telefono">[TELÉFONO]</span></dd></div>
+        <div><dt>Email</dt><dd><span data-placeholder="email">[EMAIL]</span></dd></div>
+      </dl>
+      <nav class="site-footer__links" aria-label="Información legal">
+        <ul>
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="scripts/form.js" defer></script>
+</body>
+</html>
