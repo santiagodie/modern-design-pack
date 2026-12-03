@@ -6,7 +6,7 @@ No se desactivó ningún plugin (cuenta compartida). El aislamiento va solo en e
   A: cd /d <local>\nit3-taller-veta
   B: cd /d <local>\nit3-taller-veta-B
   claude --plugin-dir <local>\modern-design-pack--permission-mode auto --setting-sources project,local --disallowedTools "mcp__*"
-Efecto esperado: sin settings de usuario (hooks de GateGuard/ECC), sin ECC ni linkedin-skills, sin plugins sincronizados (design, marketing), sin herramientas MCP.
+Efecto esperado: sin settings de usuario (hooks), sin plugins de usuario ni sincronizados, sin herramientas MCP.
 Antes de A: claude purge de nit3-taller-veta (11:43) para borrar una sesión de operador abierta por error en la carpeta de prueba. La carpeta de prueba no se tocó.
 
 Plugins de usuario y sincronizados con la cuenta presentes en el equipo; todos quedan fuera por --setting-sources (A1 y B1 lo confirman).
@@ -117,7 +117,7 @@ Comprobación A1: OK. Sin skills, agentes ni hooks personales; solo el plugin y 
   Agentes y skills: idénticos a A1 (solo el plugin y lo integrado).
 
 == B2 final ==
-/context (al terminar la página completa; B no paró en el hero)
+/context (al terminar la página completa; B paró en el hero sin capturas, ver incidencias)
   Opus 5.5 · claude-opus-5-5
   276.3k/400k tokens (69%)
   Estimated tokens by category
