@@ -35,7 +35,7 @@ playwright-cli close
 ## Process
 
 1. **Serve over HTTP.** `playwright-cli` renders `file://` URLs as blank pages. When the project is static files with no dev server, serve the folder locally first (the project's own dev server, `npx --yes serve@14.2.8`, or any static server) and open the `http://127.0.0.1` URL. Don't assume Python is installed.
-2. **Prepare.** Create the screenshot folder (`audits/<domain>-<YYYY-MM-DD>/` for URL audits, or a temporary folder in own-project mode). Open the page and run `set-reduced-motion reduce` first, so scroll reveals and entrance animations don't hide content in the screenshots.
+2. **Prepare.** Create the screenshot folder (`audits/<domain>-<YYYY-MM-DD>/` for URL audits, or a temporary folder in own-project mode). With SCOPE hero in own-project mode, save them to `audits/hero/`: the user has to open them to approve. Open the page and run `set-reduced-motion reduce` first, so scroll reveals and entrance animations don't hide content in the screenshots.
 3. **Load everything.** Scroll to the bottom and back to trigger lazy images and reveals (`scroll-check.js`; see "How to run the scripts" below).
 4. **Capture each width** with the input it is used with. Touch widths use a device preset, which `open` applies to the whole session, so open the page again for each one and set reduced motion again:
 

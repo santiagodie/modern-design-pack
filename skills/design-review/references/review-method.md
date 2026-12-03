@@ -22,7 +22,7 @@ Rules use the form Rule / Why / When it flips / Source. Other review skills appl
 
 ## 2. What may be commented on
 
-**Rule:** comment only on what you saw or measured. When a judgment would need interaction, other pages, real data or a real device, say so instead of guessing. Before recommending something, check that the page doesn't already have it. Give a number only when a tool produced it. Recapture before reporting a visual problem that may come from lazy loading, a slow font or an animation.
+**Rule:** comment only on what you saw or measured. When a judgment would need interaction, other pages, real data or a real device, say so instead of guessing. Before recommending something, check that the page doesn't already have it. Give a number only when a tool produced it. A count or a position in the notes (Tab presses, pixels, ratios) comes from a tool output or from a screenshot named next to it. Without one, write it as judgment. Recapture before reporting a visual problem that may come from lazy loading, a slow font or an animation.
 
 **Why:** advice about parts nobody saw, and recommendations for things the page already has, were two of the commonest errors in Baymard's test of a model's audit. A number with no tool behind it is an invented fact, and the reader can't tell it from a measured one.
 

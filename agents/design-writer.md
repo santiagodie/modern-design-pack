@@ -44,7 +44,7 @@ Your final message goes to an orchestrator whose context must stay small. Reply 
 
 READ RECEIPT
 - <path> | <line count> lines | first heading: <copied exactly> | last heading: <copied exactly>
-(one line per READ-LIST file, in order)
+(one line per READ-LIST file, in order; `last heading:` the last line starting with `#` at any level, outside code fences, copied exactly)
 FILES CHANGED
 - <path> | created or edited | <one line on what it contains>
 PLACEHOLDERS

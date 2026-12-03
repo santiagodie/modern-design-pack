@@ -28,6 +28,8 @@ For example, on a regional orchestra's season site the reading role carries long
 
 **Rule (SHOULD):** choose a face for a reason the brief states: the brand already uses it, the reading role needs its qualities, or a cited reference shows why it fits. A subject association is never that reason ("books, so a serif"; "software, so mono"). A face that generated pages currently share needs a reason no other face could satisfy. Check the result against TY11 in `design-review`; this file keeps no list of faces, because such lists date fast and become the next default.
 
+**Rule (SHOULD):** before choosing faces, write down under "Design assumptions" in the brief the first display face that comes to mind for this business, whether you kept or rejected it, and why. A first association kept with no reason from the brief or the user's material is a default, not a choice.
+
 **Why:** a face picked by association is the first one everyone else picks too, and a page that looks generated is ruled out before it is read (attention is triage).
 
 **When it flips:** when the brand's face is one of the common ones, use it (TY1 and TY11 "Fine when"), and make it specific through scale, weight and spacing.

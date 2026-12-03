@@ -27,7 +27,9 @@ Before asking anything, look at the project:
 - Brand material: logo, colors and fonts already in use, real photos, product screenshots, real copy.
 - `content-needed.md` from an earlier run: what is still missing and what the user has confirmed.
 
-Then, before anything else, ask the user for the business's own documentation and data: existing website or listings, brochures, menus or price lists, opening hours, address and phone, legal details for the footer, reviews they are allowed to show, photographs and product screenshots. Everything a visitor would read as a fact comes from this material or from the user, never from the model (`content-truth.md`).
+Then, before anything else, ask the user for the business's own documentation and data: existing website or listings, brochures, menus or price lists, opening hours, address and phone, legal details for the footer, reviews they are allowed to show, photographs and product screenshots. Everything a visitor would read as a fact comes from this material or from the user, never from the model (`content-truth.md`). Send this request even when the user asks for everything in one go, in the same message as the first questions.
+
+A name read from the folder is offered as "from the folder name", never used as the default.
 
 ### 2. Gather context
 
@@ -145,7 +147,7 @@ Date: <YYYY-MM-DD>
 <one sentence: what the product promises, which every page and step must keep true>
 
 ## Design assumptions
-- <audience, devices, where traffic comes from, tone: each design assumption made without the user's answer, so it can be corrected>
+- <audience, devices, where traffic comes from, tone: each design assumption made without the user's answer, so it can be corrected. When the user has no material of their own, a trade practice used to set the direction is an assumption: write it here, not as a fact about the business>
 
 ## Business facts
 None assumed here. Open questions about how the business works are business-question rows in `content-needed.md`: <row numbers and the sections each one affects, or "none">.
