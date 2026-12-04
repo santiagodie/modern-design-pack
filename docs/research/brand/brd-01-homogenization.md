@@ -171,13 +171,13 @@ source_count: 19
 
 - **Rule:** To diversify identities, change the inputs first, and tie them to the task: the owner's material, explicit difference constraints and several concepts. Raising sampling temperature is a secondary step with small gains. Do not run loops of "make it more distinctive" refinement.
 - **Why:**
-  - Temperature does raise diversity, but only a little. In S-11, Study 3a, raising GPT-4o's temperature from 0 to 1 moved diversity from 0.618 to 0.679, and above 1.0 the output often stopped making sense. A 2026 preprint summarising earlier experiments reports the same pattern (S-10).
+  - Temperature does raise diversity, but only a little. In S-11, Study 3a, raising GPT-4o's temperature from 0 to 1 moved diversity from 0.618 to 0.679, and above 1.0 (GPT-4o scale, 0–2) the output often stopped making sense. A 2026 preprint summarising earlier experiments reports the same pattern (S-10).
   - Task-related changes to the inputs gave the highest machine diversity in S-11, Study 3b: random personas 0.757 and random functional constraints 0.735, against 0.773 for humans.
   - In the same Study 3b, an agent asked to make ideas "bolder" reached only 0.575, and independent sessions gave the lowest value of all, 0.452 (see BRD-002).
   - More eccentric personas and constraints did not raise diversity monotonically (S-11), so the inputs have to relate to the task, not just be unusual.
 - **When it flips:** When the inputs are already varied (the owner's material gathered, difference constraints set, several concepts produced) and the candidates are still too close, the next step is another change of input, such as random constraints or clearly different concepts, not temperature. Current Claude models do not let you adjust temperature: on Claude 4.7 and later, earlier API versions reject a non-default value with a 400 error, and API version 2026-10-21 removes the parameter. Anthropic recommends omitting it and guiding the model with the prompt (S-19). With other providers, the temperature scale depends on the provider, and S-11 covers only GPT-4o (scale 0–2).
 - **Values:** Diversity is 1 − mean pairwise cosine similarity (S-11). The two studies are separate experiments: do not compare a Study 3a figure with a Study 3b figure.
-  - S-11, Study 3a (GPT-4o, temperature 0 → 1): 0.618 → 0.679. Above 1.0, output often nonsensical.
+  - S-11, Study 3a (GPT-4o, temperature 0 → 1): 0.618 → 0.679. Above 1.0 (GPT-4o scale, 0–2), output often nonsensical.
   - S-11, Study 3b (GPT-4o): random constraints 0.735; random personas 0.757; "bolder" agent 0.575; independent sessions 0.452 (lowest); humans 0.773.
 - **Support/status:** n/a
 - **Evidence:** S-11 (T2, peer-reviewed) for every figure, the temperature effect (Study 3a), the input conditions and the non-monotonic effect (Study 3b). S-10 (T2 preprint) agrees on temperature. S-19 (T1, vendor documentation) for the status of temperature in Claude. `single-source` for the figures.
@@ -294,8 +294,9 @@ source_count: 19
 
 ### Read depth
 
-- **Opened in full:** S-01, S-13, S-14, S-19.
+- **Opened in full:** S-01, S-13, S-14.
 - **Read from the publisher's abstract or summary page plus extracts of the full text:** S-02, S-03, S-05, S-06, S-07, S-11.
 - **Read from the abstract or summary only:** S-04, S-08, S-09, S-10, S-12, S-15, S-16, S-17, S-18.
+- **Read in part:** S-19 (section only: "API parameter deprecations").
 
 Re-verify figures from summary-only sources before quoting them in plugin reference files.
