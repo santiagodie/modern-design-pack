@@ -169,7 +169,7 @@ source_count: 19
 
 ### BRD-010 Diversify by changing inputs before raising randomness
 
-- **Rule:** To diversify identities, change the inputs first, and tie them to the task: the owner's material, explicit difference constraints and several concepts. Raising sampling temperature is a secondary step with small gains. Do not run loops of "make it more distinctive" refinement.
+- **Rule:** To diversify identities, change the inputs first, and tie them to the task: the owner's material, explicit difference constraints and several concepts. Raising sampling temperature is a secondary step with small gains, on providers that allow it (not current Claude models; S-19). Do not run loops of "make it more distinctive" refinement.
 - **Why:**
   - Temperature does raise diversity, but only a little. In S-11, Study 3a, raising GPT-4o's temperature from 0 to 1 moved diversity from 0.618 to 0.679, and above 1.0 (GPT-4o scale, 0–2) the output often stopped making sense. A 2026 preprint summarising earlier experiments reports the same pattern (S-10).
   - Task-related changes to the inputs gave the highest machine diversity in S-11, Study 3b: random personas 0.757 and random functional constraints 0.735, against 0.773 for humans.
