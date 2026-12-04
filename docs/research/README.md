@@ -55,7 +55,7 @@ This index covers the folders listed below. The other folders in `docs/research/
 | `persuasion/` | `per-01-evidence-status.md` | Replication status of persuasion effects, design myths | 23 |
 | | `per-02-dark-patterns.md` | Regulator sweeps and studies, dark-pattern taxonomies | 10 |
 | | `per-03-strategy-pricing-measurement.md` | Positioning, pricing pages, honest comparisons, measurement | 16 |
-| `geometry/` | `geo-01-icons-strokes-grid-media.md` | Icon size and weight, borders and hairlines, grids, media geometry, corner shape | 26 |
+| `geometry/` | `geom-01-icons-strokes-grid-media.md` | Icon size and weight, borders and hairlines, grids, media geometry, corner shape | 26 |
 | `social/` | `social-intake-02-verification.md` | Second batch of social-media claims checked against sources | 42 SOC entries |
 | | `social-intake-03-verification.md` | Third batch of social-media claims checked against sources | 35 SOC entries |
 | (root) | `research-prompts-2026-12.md` | The research contract (PART 0) and the prompts for each topic | n/a |
@@ -85,4 +85,4 @@ Findings are counted as the ID headings in each file's Findings section (579 acr
 - RAE pages blocked to automated access.
 - Topics with no T1/T2 source: responsive logo systems, photo briefs, type pairing, inline positive validation, visual markers of AI-generated sites.
 - rev-01:185 and rev-02:17,55 recommend temperature 0 for the reviewer; it can't be set on Claude 4.7+ (brd-01, S-19). If that advice reaches a skill, rephrase it as 'several runs and compare', not as a temperature setting.
-- geo-01 icon rules (GEO-001–005) have no home in skills yet; S26, S33, C63 can leave 'deferred' (support verified in geo-01)
+- geom-01 icon rules (GEOM-001–005) have no home in skills yet; S26, S33, C63 can leave 'deferred' (support verified in geom-01)
