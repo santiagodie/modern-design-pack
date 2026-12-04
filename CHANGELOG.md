@@ -37,6 +37,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Research batch 2026-12 in docs/research/: 34 files in 10 topics, 2 social-media verification files, the research contract, and an index with decisions D1–D12. No skill changed.
 - docs: BRD-010 reformulada tras contrastarla con S-11; temperatura no ajustable en Claude 4.7+ (S-19); BRD-002 cita el estudio 3b; nota en el README sobre temperatura 0 en rev-01/02
 - docs: investigación geom-01 (iconos, trazos, rejilla, medios, forma) en docs/research/geometry/, con el índice y una entrada en "Open gaps" del README de docs/research.
+- docs: motion-sources (fase A de motion.md): valores propuestos para los siete tokens de motion, conflictos sin decidir, accesibilidad por nivel, patrones, rendimiento, esquema de motion.md y tabla de decisiones. Sin cambios en skills/.
 ### Added (content rules, decisions and implementation)
 
 - `design-review`: slop indicators from a third shared screenshot (author not identified): TY11 (the display face of the season, such as Instrument Serif), CO9 (blurred glow behind the hero), CP7 (an arrow on every button), CP8 (sparkle icons), CP9 (dithering), CY6 (dots between words), CY7 ("real" and "quiet" as filler), CY8 (two-word sentences). TY11, CO6, CO9, CY6 and CY7 say how to measure them in code or text. TY2 and CO6 gain their legitimate cases (a brief that chooses the italic word with a reason; notices and notes with a side bar).
