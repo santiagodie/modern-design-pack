@@ -83,3 +83,4 @@ Findings are counted as the ID headings in each file's Findings section (553 acr
 - Required schema.org properties for LocalBusiness, Product, Article and BreadcrumbList.
 - RAE pages blocked to automated access.
 - Topics with no T1/T2 source: responsive logo systems, photo briefs, type pairing, inline positive validation, visual markers of AI-generated sites.
+- rev-01:185 and rev-02:17,55 recommend temperature 0 for the reviewer; it can't be set on Claude 4.7+ (brd-01, S-19). If that advice reaches a skill, rephrase it as 'several runs and compare', not as a temperature setting.
