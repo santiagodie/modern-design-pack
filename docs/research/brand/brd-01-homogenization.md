@@ -22,7 +22,7 @@ source_count: 18
   - Anchor on human or owner material before showing AI output (S-08, S-09).
   - Keep early concepts low-fidelity (S-06, S-12).
 - Methods without support, or that backfire:
-  - Raising sampling temperature (S-10).
+  - Raising sampling temperature as the main lever: small gains, and output degrades above 1.0 (S-10, S-11).
   - Iterative "make it bolder" refinement (S-11).
   - Blocklists of default fonts, which only shift convergence to a new default (S-13).
 - Category conventions still help users orient. Highly prototypical websites are judged more appealing (S-18). The supported split is to follow conventions for structure and interaction and to differentiate in assets taken from the owner's real material `[inference]`.
@@ -167,17 +167,21 @@ source_count: 18
 - **Confidence:** Medium. This is a direct observation by the vendor, but it is not quantified.
 - **Reuse:** link.
 
-### BRD-010 Diversify by changing inputs, not by raising randomness
+### BRD-010 Diversify by changing inputs before raising randomness
 
-- **Rule:** Prefer changing the inputs (owner material, explicit difference constraints, several concepts) over raising sampling temperature to diversify identities.
+- **Rule:** To diversify identities, change the inputs first, and tie them to the task: the owner's material, explicit difference constraints and several concepts. Raising sampling temperature is a secondary step with small gains. Do not run loops of "make it more distinctive" refinement.
 - **Why:**
-  - A 2026 preprint summarising earlier experiments reports that higher temperature gives only a slight gain in idea diversity and often produces nonsensical answers (S-10).
-  - In S-11, an agent that repeatedly refined ideas to make them "bolder" greatly reduced diversity, and more eccentric personas and constraints did not raise diversity in a straight line.
-- **When it flips:** n/a
-- **Values:** Diversity of 0.575 for an agent that refined ideas twice, against 0.679 for zero-shot GPT-4o (S-11). Temperature 0 → 1 raised diversity from 0.618 to 0.679 for GPT-4o, and above 1.0 output often became nonsensical (S-11, Study 3a); random personas reached 0.757 (S-11, Study 3b).
+  - Temperature does raise diversity, but only a little. In S-11, Study 3a, raising GPT-4o's temperature from 0 to 1 moved diversity from 0.618 to 0.679, and above 1.0 the output often stopped making sense. A 2026 preprint summarising earlier experiments reports the same pattern (S-10).
+  - Task-related changes to the inputs gave the highest machine diversity in S-11, Study 3b: random personas 0.757 and random functional constraints 0.735, against 0.773 for humans.
+  - In the same Study 3b, an agent asked to make ideas "bolder" reached only 0.575, and independent sessions gave the lowest value of all, 0.452 (see BRD-002).
+  - More eccentric personas and constraints did not raise diversity monotonically (S-11), so the inputs have to relate to the task, not just be unusual.
+- **When it flips:** When the inputs are already varied (the owner's material gathered, difference constraints set, several concepts produced) and the candidates are still too close, a moderate temperature increase is a reasonable secondary step. Keep it at or below 1.0, where S-11 (Study 3a) saw output start to degrade.
+- **Values:** Diversity is 1 − mean pairwise cosine similarity (S-11). The two studies are separate experiments: do not compare a Study 3a figure with a Study 3b figure.
+  - S-11, Study 3a (GPT-4o, temperature 0 → 1): 0.618 → 0.679. Above 1.0, output often nonsensical.
+  - S-11, Study 3b (GPT-4o): random constraints 0.735; random personas 0.757; "bolder" agent 0.575; independent sessions 0.452 (lowest); humans 0.773.
 - **Support/status:** n/a
-- **Evidence:** S-10 (T2 preprint), S-11 (T2, peer-reviewed). `single-source` each, but consistent with each other. S-11 itself reports the temperature effect, the 0.679 baseline and the non-monotonic effect of more eccentric personas and constraints.
-- **Confidence:** Medium.
+- **Evidence:** S-11 (T2, peer-reviewed) for every figure, the temperature effect (Study 3a), the input conditions and the non-monotonic effect (Study 3b). S-10 (T2 preprint) agrees on temperature. `single-source` for the figures.
+- **Confidence:** Medium. Limit: S-11 measured text product ideas generated with GPT-4o. Applying it to visual design generated with Opus is an analogy.
 - **Reuse:** summarise-only.
 
 ### BRD-011 Judge identity elements by fame and uniqueness
@@ -249,7 +253,7 @@ source_count: 18
 
 ## Popular but unsupported
 
-- **"Turn the temperature up to get more creative designs."** Reported gains are slight and come with nonsensical output (S-10). Changing inputs works better (BRD-010).
+- **"Turn the temperature up to get more creative designs."** Temperature does add some diversity, but its gains are smaller than those from changing the inputs, and above 1.0 the output degrades (S-11, Study 3a; S-10). Change the inputs first (BRD-010).
 - **"AI is more creative than humans, so let it lead."** Access to AI ideas did not raise the ceiling for the most creative writers. It mostly lifted less creative writers to the same level (S-01).
 - **"Tell the model to be bold and it will be original."** Iterative "bolder" refinement greatly reduced diversity in S-11.
 - **"Pick colours that express what you sell, for example green for organic."** Meaning-led selection produces shared, weak assets (S-14).
